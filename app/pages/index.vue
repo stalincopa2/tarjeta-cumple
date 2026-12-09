@@ -335,10 +335,10 @@ const showAttendanceAlert = (text: string, isError = false) => {
         <button
           type="button"
           class="confirm-button"
-          :disabled="isLoadingAvailability || (availability?.available ?? 0) === 0"
+          :disabled="isLoadingAvailability"
           @click="openAttendanceModal"
         >
-          {{ (availability?.available ?? 0) === 0 && !isLoadingAvailability ? 'Cupos agotados' : 'Confirmar asistencia' }}
+          Confirmar asistencia
         </button>
       </div>
     </section>
@@ -413,10 +413,10 @@ const showAttendanceAlert = (text: string, isError = false) => {
         <button
           type="button"
           class="confirm-button"
-          :disabled="isLoadingAvailability || (availability?.available ?? 0) === 0"
+          :disabled="isLoadingAvailability"
           @click="openAttendanceModal"
         >
-          {{ (availability?.available ?? 0) === 0 && !isLoadingAvailability ? 'Cupos agotados' : 'Confirmar asistencia' }}
+          Confirmar asistencia
         </button>
       </div>
     </section>
