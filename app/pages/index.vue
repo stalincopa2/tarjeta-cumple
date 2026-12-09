@@ -14,6 +14,7 @@ const childName = EVENT_CONFIG.childName || 'Campeón'
 const eventDate = EVENT_CONFIG.eventDate
 const eventHour = EVENT_CONFIG.eventHour
 const eventLocation = EVENT_CONFIG.location
+const eventLocationUrl = EVENT_CONFIG.locationUrl
 const photoUrl = avatarUrl
 
 const { getAvailability, confirmAttendance } = useAttendance()
@@ -315,7 +316,17 @@ const showAttendanceAlert = (text: string, isError = false) => {
           </div>
           <div class="event-line">
             <span class="event-icon event-pin" aria-hidden="true">●</span>
-            <strong>Lugar: {{ EVENT_CONFIG.location }}</strong>
+            <strong>
+              <a
+                class="location-link"
+                :href="eventLocationUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Abrir ubicación del evento en Google Maps"
+              >
+                Lugar: {{ EVENT_CONFIG.location }} <span class="location-arrow" aria-hidden="true">↗</span>
+              </a>
+            </strong>
           </div>
         </div>
       </div>
@@ -378,9 +389,19 @@ const showAttendanceAlert = (text: string, isError = false) => {
           <span aria-hidden="true">◷</span>
           <strong>Hora: {{ eventHour }}</strong>
         </div>
-        <div class="event-item">
+        <div class="event-item location-item">
           <span aria-hidden="true">●</span>
-          <strong>Lugar: {{ eventLocation }}</strong>
+          <strong>
+            <a
+              class="location-link"
+              :href="eventLocationUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Abrir ubicación del evento en Google Maps"
+            >
+              Lugar: {{ eventLocation }} <span class="location-arrow" aria-hidden="true">↗</span>
+            </a>
+          </strong>
         </div>
         <div class="event-item dress-code-item">
           <span aria-hidden="true">⚽</span>
@@ -815,6 +836,34 @@ const showAttendanceAlert = (text: string, isError = false) => {
   font-size: clamp(15px, 3vw, 21px);
   line-height: 1.2;
   overflow-wrap: anywhere;
+}
+
+.location-link {
+  display: inline;
+  color: #14365e;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(217, 159, 47, 0.55);
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.location-link:hover,
+.location-link:focus-visible {
+  color: #9a6814;
+  border-bottom-color: #d99f2f;
+  outline: none;
+}
+
+.location-arrow {
+  display: inline-block;
+  margin-left: 4px;
+  color: #d99f2f;
+  font-size: 0.85em;
+  transition: transform 0.18s ease;
+}
+
+.location-link:hover .location-arrow,
+.location-link:focus-visible .location-arrow {
+  transform: translate(2px, -2px);
 }
 
 .attendance-actions {

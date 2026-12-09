@@ -8,6 +8,7 @@ export interface EventConfig {
   eventDate: string
   eventHour: string
   location: string
+  locationUrl: string
   contactPhone: string
   introText: string
   messageText: string
@@ -28,6 +29,8 @@ export const EVENT_CONFIG: Readonly<EventConfig> = {
   eventHour: '2:30 PM',
 
   location: 'Pedro V Maldonado, 24 de Mayo y de los Dichucela.',
+
+  locationUrl: 'https://maps.app.goo.gl/qcpCWWBF6yG7rjA79',
 
   contactPhone: '',
 
